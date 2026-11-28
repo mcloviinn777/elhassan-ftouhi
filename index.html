@@ -122,6 +122,16 @@ a{color:inherit}
 .total .btn{width:100%}
 .total .btn.ghost{background:transparent;border-color:#444;color:#fff;margin-top:10px;min-height:46px;font-size:15px}
 .total .or{display:block;text-align:center;font-size:13px;opacity:.6;margin:8px 0}
+.sigl{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:#cfcfcf;margin-bottom:5px}
+.sigl button{background:none;border:0;color:#ffb497;font:600 13.5px var(--b);cursor:pointer;min-height:32px;padding:0 4px}
+.sig{position:relative;height:150px;background:#fff;border-radius:12px;margin-bottom:6px;overflow:hidden;touch-action:none}
+.sig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.sig .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9a9a96;font-size:15px;pointer-events:none}
+.sig .line{position:absolute;left:16px;right:16px;bottom:34px;border-top:1px dashed #c9c6c0;pointer-events:none}
+.sig.on .ph{display:none}
+.signote{font-size:12.5px;color:#9a9a96;margin-bottom:14px}
+.s-sign{margin-top:22px;border:1px solid #c9c6c0;padding:12px 14px;background:#fff}
+.s-sign small{display:block;color:#666;font-size:13px;font-weight:600}.s-sign img{display:block;height:74px;margin:4px 0}.s-sign span{font-size:13px;color:#444}
 .qerr{font-size:14px;color:#ffb497;min-height:20px;margin-top:10px}
 .done{font-size:14px;color:#9be3b8;margin-top:10px}
 .mbar{display:none}
@@ -249,11 +259,15 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 16px 90px
       <div class="why" data-t="why">Fourchette selon la complexité du projet.</div>
       <div class="lines" id="qlines"></div>
       <label class="urg"><input type="checkbox" id="urgent"><span data-t="urg">Livraison urgente en 24–48 h (+50 %)</span></label>
-      <div class="sh"><i>3</i><span data-t="q3">Envoyez votre demande</span></div>
+      <div class="sh"><i>3</i><span data-t="q3">Signez et envoyez</span></div>
       <label class="f"><span data-t="yn">Votre nom ou entreprise *</span><input type="text" id="qname" autocomplete="name"></label>
       <label class="f"><span data-t="yp">Téléphone (optionnel)</span><input type="tel" id="qphone" autocomplete="tel" inputmode="tel"></label>
+      <div class="sigl"><span data-t="sgl">Votre signature (bon pour accord) *</span><button type="button" id="sigclr" data-t="clr">Effacer</button></div>
+      <div class="sig" id="sigbox"><div class="line"></div><span class="ph" data-t="sgp">Signez ici avec votre doigt</span><canvas id="sig" aria-label="Zone de signature"></canvas></div>
+      <div class="signote" data-t="sgn">Votre signature apparaît sur le devis PDF.</div>
+      <button class="btn pri big" id="qdl" type="button" data-t="dl">Télécharger mon devis PDF</button>
+      <span class="or" data-t="then">puis</span>
       <a class="btn wa big" id="qwa" href="#" data-t="wa">Envoyer sur WhatsApp</a>
-      <button class="btn big ghost" id="qdl" type="button" data-t="dl">Voir mon devis en image</button>
       <div class="qerr" id="qerr" aria-live="polite"></div>
     </aside>
   </div>
@@ -264,6 +278,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 16px 90px
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal" role="dialog" aria-label="Devis"><p data-t="lp">Appuyez longuement sur l'image pour l'enregistrer ou la partager.</p><img id="mimg" alt="Devis"><button class="btn pri" id="mclose" type="button" data-t="close">Fermer</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 {
 /* ======= EDIT HERE: contact info & prices (MAD) ======= */
@@ -314,7 +329,7 @@ const FAQ=[
  {fr:"Vous faites des visuels IA ?",en:"Do you make AI visuals?",a:{fr:"Oui : visuels IA <b>60 MAD / image</b>, photos produit IA <b>80 MAD / image</b>, vidéos courtes <b>200–500 MAD</b>, pack mensuel <b>450 MAD</b>.",en:"Yes: AI visuals <b>60 MAD / image</b>, AI product shots <b>80 MAD / image</b>, short videos <b>200–500 MAD</b>, monthly pack <b>450 MAD</b>."}},
  {fr:"Je peux voir vos projets ?",en:"Can I see your work?",a:{fr:"Oui — mon portfolio est sur <a href='https://www.behance.net/hassanftouhi'><b>Behance</b></a> et mes nouveautés sur <a href='https://www.instagram.com/GHAHASSAANN'><b>Instagram</b></a>.",en:"Yes — my portfolio is on <a href='https://www.behance.net/hassanftouhi'><b>Behance</b></a> and recent work on <a href='https://www.instagram.com/GHAHASSAANN'><b>Instagram</b></a>."}}
 ];
-const T={en:{hello:"Design that makes your brand sell.",intro:"Graphic designer and AI creative in Casablanca: logos, social media, menus, flyers, AI visuals, websites and apps. Pick your services and get your quote in 1 minute.",cta1:"Get my free quote",cta3:"See prices",t1:"Home",t2:"Prices",t3:"My quote",hh:"How it works",hs:"Three steps, no commitment.",s1:"Choose your services",s1d:"Tick what you need, the price shows right away.",s2:"Send it on WhatsApp",s2d:"A clear message with your services and the estimate, in one tap.",s3:"Get your official quote",s3d:"I reply with the final quote, then we start.",cta2:"Start my quote",askh:"Frequently asked questions",svh:"Prices 2026",svs:"Prices in Moroccan dirham (MAD). A range (e.g. 400 – 800 MAD) depends on complexity: the exact price is set after we talk.",ofh:"Special offers",ofs:"BUY ONE · GET A BONUS",ctab:"Ready? Build your quote in 1 minute.",qh:"Your free quote",qs:"No commitment. The final price is confirmed together after your brief.",q1:"Choose your services",q2:"Your estimate",why:"Range depends on project complexity.",urg:"Urgent delivery in 24–48 h (+50%)",q3:"Send your request",yn:"Your name or company *",yp:"Phone (optional)",dl:"See my quote as an image",then:"then",wa:"Send on WhatsApp",next:"Continue",lp:"Press and hold the image to save or share it.",close:"Close"},fr:{}};
+const T={en:{hello:"Design that makes your brand sell.",intro:"Graphic designer and AI creative in Casablanca: logos, social media, menus, flyers, AI visuals, websites and apps. Pick your services and get your quote in 1 minute.",cta1:"Get my free quote",cta3:"See prices",t1:"Home",t2:"Prices",t3:"My quote",hh:"How it works",hs:"Three steps, no commitment.",s1:"Choose your services",s1d:"Tick what you need, the price shows right away.",s2:"Send it on WhatsApp",s2d:"A clear message with your services and the estimate, in one tap.",s3:"Get your official quote",s3d:"I reply with the final quote, then we start.",cta2:"Start my quote",askh:"Frequently asked questions",svh:"Prices 2026",svs:"Prices in Moroccan dirham (MAD). A range (e.g. 400 – 800 MAD) depends on complexity: the exact price is set after we talk.",ofh:"Special offers",ofs:"BUY ONE · GET A BONUS",ctab:"Ready? Build your quote in 1 minute.",qh:"Your free quote",qs:"No commitment. The final price is confirmed together after your brief.",q1:"Choose your services",q2:"Your estimate",why:"Range depends on project complexity.",urg:"Urgent delivery in 24–48 h (+50%)",q3:"Sign & send",yn:"Your name or company *",yp:"Phone (optional)",dl:"Download my quote PDF",then:"then",wa:"Send on WhatsApp",sgl:"Your signature (approval) *",clr:"Clear",sgp:"Sign here with your finger",sgn:"Your signature appears on the PDF quote.",then:"then",next:"Continue",lp:"Press and hold the image to save or share it.",close:"Close"},fr:{}};
 /* ======= end of edit zone ======= */
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem("ef_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ef_"+k,JSON.stringify(v))}catch(e){}}};
@@ -350,7 +365,7 @@ const range=c=>c.lo==c.hi?`${nf(c.lo)} MAD`:`${nf(c.lo)} – ${nf(c.hi)} MAD`;
 function qMsg(c){const en=L=="en",n=$("#qname").value.trim(),ph=$("#qphone").value.trim(),HR="━━━━━━━━━━━━━━━━";
  const it=c.sel.map(s=>`• ${Q[s.id]} × ${nm(s)} — ${s.min==null?(en?"on request":"sur demande"):(s.max?`${nf(s.min*Q[s.id])} – ${nf(s.max*Q[s.id])}`:nf(s.min*Q[s.id]))+" MAD"+(s.u=="mo"?" / "+UN[L].mo:"")}`);
  if(c.k>1)it.push(en?"• Urgent delivery 24–48 h (+50%)":"• Livraison urgente 24–48 h (+50 %)");
- return [`*${en?"QUOTE":"DEVIS"} ${DV}*`,"_Elhassan Ftouhi · Graphic Designer · AI Creative_",HR,`*Client :* ${n||"—"}`,...(ph?[`*${en?"Phone":"Tél"} :* ${ph}`]:[]),`*Date :* ${new Date().toLocaleDateString(en?"en-GB":"fr-FR")}`,HR,`*${en?"SERVICES":"SERVICES"}*`,...it,HR,`*${en?"ESTIMATE":"ESTIMATION"} : ${range(c)}*`,`${en?"Deposit 50%":"Acompte 50 %"} : ${nf(c.lo/2)} MAD`,...(c.ask?[en?"_+ some items on request_":"_+ certains éléments sur demande_"]:[]),HR,en?"Thank you, I look forward to your reply.":"Merci, j'attends votre retour."].join("\n")}
+ return [`*${en?"QUOTE":"DEVIS"} ${DV}*`,"_Elhassan Ftouhi · Graphic Designer · AI Creative_",HR,`*Client :* ${n||"—"}`,...(ph?[`*${en?"Phone":"Tél"} :* ${ph}`]:[]),`*Date :* ${new Date().toLocaleDateString(en?"en-GB":"fr-FR")}`,HR,`*${en?"SERVICES":"SERVICES"}*`,...it,HR,`*${en?"ESTIMATE":"ESTIMATION"} : ${range(c)}*`,`${en?"Deposit 50%":"Acompte 50 %"} : ${nf(c.lo/2)} MAD`,...(c.ask?[en?"_+ some items on request_":"_+ certains éléments sur demande_"]:[]),...(typeof SIG!="undefined"&&SIG.has?[en?"Signed: yes (signed quote PDF attached)":"Signé : oui (devis signé en PDF joint)"]:[]),HR,en?"Thank you, I look forward to your reply.":"Merci, j'attends votre retour."].join("\n")}
 function qTot(){const c=calc(),has=c.sel.length;$("#qtot").textContent=has?range(c):"—";
  $("#qlines").innerHTML=has?c.sel.map(s=>`${Q[s.id]} × ${esc(nm(s))}`).join("<br>")+(c.ask?`<br><i>${L=="en"?"+ some items priced on request":"+ certains éléments sur demande"}</i>`:""):(L=="en"?"Tick at least one service on the left.":"Cochez au moins un service.");
  $("#mbar").classList.toggle("on",!!has&&location.hash=="#quote"&&!(typeof boxSeen!="undefined"&&boxSeen));$("#mcount").textContent=has?(L=="en"?`${c.sel.length} service${c.sel.length>1?"s":""} selected`:`${c.sel.length} service${c.sel.length>1?"s":""} choisi${c.sel.length>1?"s":""}`):"";$("#mtot").textContent=has?range(c):"";
@@ -375,17 +390,32 @@ function devisHTML(c){const en=L=="en",d=new Date(),dd=x=>`${String(x.getDate())
  <div class="s-to"><div class="s-h">${en?"For":"Pour"}</div><div><span>Client :</span><b>${esc($("#qname").value.trim())}</b></div><div><span>${en?"Phone:":"Tél :"}</span><b>${esc($("#qphone").value.trim())}</b></div></div></div>
  <div class="s-h">${en?"Services &amp; Charges":"Services &amp; tarifs"}</div>
  <table class="s-tab"><thead><tr><th>Description</th><th style="width:96px">${en?"Qty":"Qté"}</th><th style="width:150px">${en?"Unit Price (MAD)":"Prix unit. (MAD)"}</th><th style="width:150px">Total (MAD)</th></tr></thead><tbody>${rows}${"<tr><td></td><td></td><td></td><td></td></tr>".repeat(pad)}</tbody></table>
- <div class="s-bot"><div class="s-notes"><div class="s-h">${en?"Terms":"Conditions"}</div><ul>${(en?["Estimate — final price confirmed after your brief.","50% deposit to start, balance on delivery.","2 revisions included. Files: PNG, JPG, PDF.","Valid for 15 days."]:["Estimation — prix final confirmé après votre brief.","50 % d'acompte au démarrage, le reste à la livraison.","2 retouches incluses. Fichiers : PNG, JPG, PDF.","Valable 15 jours."]).map(x=>`<li>${x}</li>`).join("")}${c.ask?`<li>${en?"Some items priced on request.":"Certains éléments sur demande."}</li>`:""}</ul></div>
+ <div class="s-bot"><div class="s-notes"><div class="s-h">${en?"Terms":"Conditions"}</div><ul>${(en?["Estimate — final price confirmed after your brief.","50% deposit to start, balance on delivery.","2 revisions included. Files: PNG, JPG, PDF.","Valid for 15 days."]:["Estimation — prix final confirmé après votre brief.","50 % d'acompte au démarrage, le reste à la livraison.","2 retouches incluses. Fichiers : PNG, JPG, PDF.","Valable 15 jours."]).map(x=>`<li>${x}</li>`).join("")}${c.ask?`<li>${en?"Some items priced on request.":"Certains éléments sur demande."}</li>`:""}</ul>${SIG.has?`<div class="s-sign"><small>${en?"Approved by the client":"Bon pour accord — client"}</small><img src="${SIG.url()}" alt=""><span>${esc($("#qname").value.trim())} · ${dd(d)}</span></div>`:""}</div>
  <div class="s-tot"><div><span>${en?"From:":"À partir de :"}</span><span>${nf(c.lo)}<em>MAD</em></span></div><div><span>${en?"Up to:":"Jusqu'à :"}</span><span>${nf(c.hi)}<em>MAD</em></span></div><div class="tt"><span>${en?"Estimate":"Estimation"}</span><span><strong style="font-size:20px;white-space:nowrap">${range(c).replace(" MAD","")}</strong><em>MAD</em></span></div><div class="bd"><span>${en?"Deposit 50%:":"Acompte 50 % :"}</span><span>${nf(c.lo/2)} MAD</span></div></div></div></div>
  <div class="s-foot"><i></i><hr><span>Designed by Elhassan Ftouhi · ${ME.email}</span></div>`}
+const SIG={has:false,cv:$("#sig"),url(){return this.cv.toDataURL("image/png")}};
+{const cv=SIG.cv,box=$("#sigbox");let ctx,draw=false,last=null,saved=null;
+ const size=()=>{const r=box.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1;if(SIG.has)saved=cv.toDataURL();cv.width=r.width*dpr;cv.height=r.height*dpr;ctx=cv.getContext("2d");ctx.scale(dpr,dpr);ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#151515";ctx.lineWidth=2.4;if(saved){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);im.src=saved}};
+ const sro=new ResizeObserver(size);sro.observe(box);
+ const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ cv.addEventListener("pointerdown",e=>{if(!ctx)size();draw=true;last=pt(e);cv.setPointerCapture(e.pointerId);ctx.beginPath();ctx.arc(last.x,last.y,1.1,0,7);ctx.fillStyle="#151515";ctx.fill();e.preventDefault()});
+ cv.addEventListener("pointermove",e=>{if(!draw)return;const p=pt(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;if(!SIG.has){SIG.has=true;box.classList.add("on");$("#qerr").textContent="";qTot()}e.preventDefault()});
+ const end=()=>{draw=false};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);cv.addEventListener("pointerleave",end);
+ $("#sigclr").onclick=()=>{if(ctx){ctx.clearRect(0,0,cv.width,cv.height)}SIG.has=false;saved=null;box.classList.remove("on");qTot()};}
 const needName=()=>{const er=$("#qerr");er.className="qerr";if(!calc().sel.length){er.textContent=L=="en"?"Tick at least one service first.":"Cochez d'abord au moins un service.";return false}if(!$("#qname").value.trim()){er.textContent=L=="en"?"Write your name first.":"Écrivez d'abord votre nom.";$("#qname").focus();return false}er.textContent="";return true};
+let pdfDone=false;
 $("#qdl").onclick=async()=>{if(!needName())return;const c=calc(),er=$("#qerr");
+ if(!SIG.has){er.textContent=L=="en"?"Please sign in the white box first.":"Signez d'abord dans le cadre blanc.";$("#sigbox").scrollIntoView({behavior:"smooth",block:"center"});return}
  if(!window.html2canvas){er.textContent=L=="en"?"Please reload the page.":"Rechargez la page.";return}
  er.className="done";er.textContent=L=="en"?"Preparing your quote…":"Préparation de votre devis…";let cap;
  try{await document.fonts.ready;cap=document.createElement("div");cap.className="cap";cap.innerHTML=`<div class="sheet">${devisHTML(c)}</div>`;document.body.appendChild(cap);
+  await Promise.all([...cap.querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
   const cv=await html2canvas(cap.firstElementChild,{scale:2,backgroundColor:"#f6f4f1",logging:false});
-  $("#mimg").src=cv.toDataURL("image/jpeg",.9);$("#modal").classList.add("on");er.textContent=""}
- catch(e){er.className="qerr";er.textContent=L=="en"?"Couldn't create the image, try again.":"Impossible de créer l'image, réessayez."}finally{cap&&cap.remove()}};
+  const fn=`Devis-${DV}-Elhassan-Ftouhi.pdf`;let ok=false;
+  if(window.jspdf){try{const w=210,h=cv.height*w/cv.width;const pdf=new window.jspdf.jsPDF({unit:"mm",format:[w,Math.max(297,h)]});pdf.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,0,w,h);pdf.save(fn);ok=true}catch(e){}}
+  if(!ok){$("#mimg").src=cv.toDataURL("image/jpeg",.9);$("#modal").classList.add("on")}
+  pdfDone=true;qTot();er.textContent=L=="en"?"✓ Signed quote downloaded. Now tap “Send on WhatsApp” and attach the PDF.":"✓ Devis signé téléchargé. Appuyez sur « Envoyer sur WhatsApp » et joignez le PDF."}
+ catch(e){er.className="qerr";er.textContent=L=="en"?"Couldn't create the quote, try again.":"Impossible de créer le devis, réessayez."}finally{cap&&cap.remove()}};
 $("#mclose").onclick=()=>$("#modal").classList.remove("on");
 /* routing + language */
 function route(){let v=(location.hash||"#home").slice(1);if(v=="profile")v="home";const ok=["home","services","quote"].includes(v)?v:"home";document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id=="v-"+ok));document.querySelectorAll(".tab[data-v]").forEach(t=>t.setAttribute("aria-current",t.dataset.v==ok));qTot();
