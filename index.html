@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elhassan Ftouhi — Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a designer's front desk — clear, warm, one obvious next step
+   IDEA: the HF stationery set: glass business card, price sheet, quote slip
+   PICTURE: a frosted-glass business card floating slowly over orange/red light
+   COLOUR and TYPE: ink #151515, paper #f6f4f1, orange #f2582a, logo red #e3262b; Archivo 800 / Instrument Sans
+   LAYOUT: hero with one main action, 3-step strip, tabs (accueil, tarifs, devis), quote in 3 numbered steps */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#0f0f10);--paper:light-dark(#fff,#19191b);--ink:light-dark(#151515,#f2f1ee);--mute:light-dark(#5f5f5c,#a5a5a1);--line:light-dark(#dedbd5,#2c2c30);--or:#f2582a;--or2:light-dark(#fde6dc,#3a1a10);--d:Archivo,"Arial Black",Arial,sans-serif;--b:"Instrument Sans",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b);overflow-x:clip}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800}
+a{color:inherit}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:900}
+.hero p{color:var(--mute);font-size:17px;max-width:34em;margin:12px 0 20px}
+.mini{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:14.5px;color:var(--mute)}
+.mini a{display:inline-flex;align-items:center;gap:6px;min-height:36px;text-decoration:none;font-weight:600;color:var(--ink)}
+.mini svg{width:17px;height:17px}
+.stage{position:relative;border-radius:28px;background:#121212;padding:clamp(28px,5vw,48px) clamp(20px,4vw,40px);overflow:hidden;isolation:isolate}
+.stage::before,.stage::after{content:"";position:absolute;border-radius:50%;filter:blur(36px);z-index:-1}
+.stage::before{width:60%;aspect-ratio:1;left:-8%;top:-18%;background:radial-gradient(circle,#f2582a,transparent 68%);animation:glow 9s ease-in-out infinite alternate}
+.stage::after{width:55%;aspect-ratio:1;right:-10%;bottom:-25%;background:radial-gradient(circle,#e3262b,transparent 66%)}
+@keyframes glow{to{transform:translate(18%,12%)}}
+.stage .bg-logo{position:absolute;right:6%;top:50%;width:46%;transform:translateY(-50%) rotate(-6deg);opacity:.9;z-index:-1}
+.card{position:relative;aspect-ratio:1.62;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 30px 60px -24px rgba(0,0,0,.7);color:#fff;transform:rotate(-3deg);animation:in .9s cubic-bezier(.2,.8,.2,1),float 7s ease-in-out .9s infinite;padding:7% 7.5%;display:flex;flex-direction:column;justify-content:space-between}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);pointer-events:none}
+@keyframes in{from{transform:rotate(-10deg) translateY(30px);opacity:0}}
+@keyframes float{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.card,.stage::before{animation:none}}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card .kick{font:800 clamp(9px,1.5vw,11px)/1.3 var(--d);letter-spacing:.16em;color:#ffb497}
+.card .logo{width:clamp(40px,9vw,64px);height:auto;flex:none}
+.card .nm{font:800 clamp(18px,3vw,26px)/1.1 var(--d);letter-spacing:.01em}
+.card .rl{font:500 clamp(12px,1.7vw,14px)/1.5 var(--b);color:rgba(255,255,255,.82)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 15.5px var(--b);text-decoration:none;cursor:pointer;text-align:center;line-height:1.2}
+.btn.pri{background:var(--or);border-color:var(--or);color:#fff}
+.btn.big{min-height:54px;font-size:16.5px;padding:0 24px}
+.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+/* steps strip */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.step i{counter-increment:s;flex:none;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;font:800 16px/34px var(--d);text-align:center;font-style:normal}
+.step i::before{content:counter(s)}
+.step b{display:block;font-family:var(--d)}.step span{font-size:14px;color:var(--mute)}
+/* tabs */
+.rail{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.rail .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px)}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px var(--b);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tab[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab.hot:not([aria-current=true]){border-color:var(--or);color:var(--or)}
+.lang{margin-inline-start:auto;border:0;background:none;color:var(--mute)}
+.view{display:none}.view.on{display:block}
+.sub{color:var(--mute);margin:8px 0 22px;max-width:42em}
+/* price list */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
+.ch{display:flex;align-items:center;gap:10px;font:800 20px var(--d);padding:18px 0 10px;border-bottom:2px solid var(--ink)}
+.ch::before{content:"";width:11px;height:11px;background:var(--or);flex:none}
+.ch small{margin-left:auto;font:500 13px var(--b);color:var(--mute);text-align:right}
+.pl{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pl b{font-weight:600;display:block}.pl span{font-size:13.5px;color:var(--mute)}
+.pr{font:700 15px var(--b);white-space:nowrap;text-align:right}
+.wide{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.tile{background:var(--paper);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:4px}
+.tile b{font-weight:600}.tile span{font-size:13.5px;color:var(--mute);flex:1}.tile .pr{text-align:left;margin-top:8px}
+.fine{font-size:13px;color:var(--mute);margin-top:10px}
+.offers{background:#151515;color:#fff;padding:24px;margin-top:34px}
+.offers .oh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.offers h3{font-size:24px}.offers .oh span{color:var(--or);font:800 12px var(--d);letter-spacing:.14em}
+.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.og div{border:1px solid #3a3a3a;padding:16px;font-size:13.5px;color:#cfcfcf}
+.og b{display:block;color:#fff;font:700 17px var(--d);margin:4px 0}.og em{font-style:normal;color:var(--or);font-weight:700;font-size:13px}
+.how{background:light-dark(#e9e6e0,#1c1c1f);padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;font-size:14.5px}
+.how h3{grid-column:1/-1;font-size:18px;margin-bottom:6px}
+.ctaband{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding:20px 22px;border:2px solid var(--or);border-radius:18px}
+.ctaband b{font:800 19px var(--d)}
+/* faq */
+.faq{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px var(--b);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--or);background:var(--or2)}
+.ans{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:640px;min-height:64px}
+/* quote */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.sh{display:flex;align-items:center;gap:12px;font:800 19px var(--d);margin:0 0 12px}
+.sh i{width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font:800 15px/30px var(--d);text-align:center;font-style:normal;flex:none}
+.acc{border:1px solid var(--line);border-radius:16px;background:var(--paper);margin-bottom:10px;overflow:hidden}
+.acc summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 16px;cursor:pointer;font:800 16.5px var(--d)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";margin-left:auto;font:500 24px var(--b);color:var(--mute)}
+.acc[open] summary::after{content:"−"}
+.acc .cnt{background:var(--or);color:#fff;border-radius:999px;font:700 12px/22px var(--b);padding:0 8px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.it.on{background:var(--or2)}
+.it input[type=checkbox]{width:24px;height:24px;accent-color:var(--or);margin:0}
+.it label{cursor:pointer}.it label b{font-weight:600;display:block;line-height:1.3}.it label span{font-size:13.5px;color:var(--mute)}
+.it .pr{font-size:14.5px}
+.qty{grid-column:2/-1;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.qty button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 20px var(--b);cursor:pointer}
+.qty output{min-width:28px;text-align:center;font:700 17px var(--b);color:var(--ink)}
+.total{position:sticky;top:80px;background:#151515;color:#fff;border-radius:22px;padding:22px}
+.total .sh{color:#fff;margin-top:8px}
+.total .lbl{font-size:14px;opacity:.75}
+.total .est{font:900 clamp(30px,4.6vw,44px)/1.1 var(--d);white-space:nowrap;margin:2px 0 4px}
+.total .why{font-size:13px;opacity:.7;margin-bottom:12px}
+.total .lines{font-size:14px;opacity:.85;margin:0 0 16px;max-height:170px;overflow:auto;border-top:1px solid #333;padding-top:10px}
+.total label.f{display:block;font-size:13.5px;color:#cfcfcf;margin-bottom:12px}
+.total input[type=text],.total input[type=tel]{display:block;width:100%;margin-top:5px;font:16px var(--b);background:#222;color:#fff;border:1px solid #3a3a3a;border-radius:12px;padding:10px 12px;min-height:48px}
+.urg{display:flex;align-items:center;gap:10px;font-size:14.5px;margin:4px 0 16px;cursor:pointer}.urg input{width:22px;height:22px;accent-color:var(--or);margin:0}
+.total .btn{width:100%}
+.total .btn.ghost{background:transparent;border-color:#444;color:#fff;margin-top:10px;min-height:46px;font-size:15px}
+.total .or{display:block;text-align:center;font-size:13px;opacity:.6;margin:8px 0}
+.qerr{font-size:14px;color:#ffb497;min-height:20px;margin-top:10px}
+.done{font-size:14px;color:#9be3b8;margin-top:10px}
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+.sheet{width:794px;min-height:1123px;background:#f6f4f1;color:#151515;font-family:var(--b);display:flex;flex-direction:column}
+.s-head{background:#151515;color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:34px 46px 30px;gap:18px}
+.s-kick{color:var(--or);font:800 12px Archivo,"Arial Black",Arial,sans-serif;letter-spacing:.18em}
+.s-title{font:900 72px/0.95 Archivo,"Arial Black",Arial,sans-serif;letter-spacing:-.02em;margin-top:8px}
+.s-head svg{width:112px;height:112px;justify-self:center}
+.s-me{text-align:right}
+.s-me b{font:800 19px Archivo,"Arial Black",Arial,sans-serif;display:block;margin-bottom:6px;letter-spacing:.01em}
+.s-me div{font-size:13.5px;color:#ddd;line-height:1.7}
+.s-body{padding:28px 46px 20px;flex:1}
+.s-meta{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid #151515;padding-bottom:16px}
+.s-meta>div{padding:0 16px;border-left:1px solid #bbb}
+.s-meta>div:first-child{border:0;padding-left:0}
+.s-meta small{display:block;color:#555;font-size:14px;font-weight:600}
+.s-meta b{font:700 23px Archivo,"Arial Black",Arial,sans-serif;white-space:nowrap}
+.st{display:inline-block;min-width:104px;height:30px;line-height:30px;padding:0 10px;font:800 13px Archivo,"Arial Black",Arial,sans-serif;letter-spacing:.06em;text-align:center;margin-top:4px}
+.s-h{display:flex;align-items:center;gap:12px;font:800 23px Archivo,"Arial Black",Arial,sans-serif;padding-bottom:10px;border-bottom:2px solid #151515;margin-bottom:14px}
+.s-h::before{content:"";width:13px;height:13px;background:var(--or)}
+.s-two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:26px 0 30px}
+.s-two .s-h{font-size:23px;color:#151515;line-height:1.2}
+.s-from b{font:700 17px Archivo,"Arial Black",Arial,sans-serif}.s-from div{color:#555;font-size:14.5px;line-height:1.75}
+.s-to div{font-size:15px;line-height:2}.s-to span{color:#666;margin-right:8px}.s-to b{font-weight:700}
+.s-tab{width:100%;border-collapse:collapse;margin-bottom:28px}
+.s-tab th{background:#e6e3de;text-align:left;font:700 14.5px "Instrument Sans",Arial,sans-serif;padding:13px 14px}
+.s-tab td{border-bottom:1px solid #d4d1cb;padding:11px 14px;vertical-align:top;height:58px;font-size:14px}
+.s-tab td+td,.s-tab th+th{border-left:1px solid #d4d1cb;text-align:center}
+.s-tab td b{font:700 15.5px "Instrument Sans",Arial,sans-serif;display:block}
+.s-tab .c{text-align:center;font-weight:700;font-size:15.5px}
+.s-tab .c small{display:block;font-weight:500;font-size:13px}
+.s-bot{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
+.s-notes ul{list-style:none;padding:0;margin:0}
+.s-notes li{position:relative;padding-left:24px;margin-bottom:12px;color:#444;font-size:14.5px}
+.s-notes li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:6px;background:#555}
+.s-tot{border:1px solid #c9c6c0}
+.s-tot div{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid #d4d1cb;font-size:14.5px}
+.s-tot em{font-style:normal;font-weight:700;margin-left:8px}
+.s-tot .tt{background:#e6e3de;font:700 17px Archivo,"Arial Black",Arial,sans-serif}
+.s-tot .tt strong{color:var(--or);font:900 28px Archivo,"Arial Black",Arial,sans-serif}
+.s-tot .bd{background:var(--or);color:#fff;font:800 17px Archivo,"Arial Black",Arial,sans-serif;border:0}
+.s-foot{background:#151515;color:#fff;display:flex;align-items:center;gap:18px;padding:22px 46px;font-style:italic;font-size:13.5px}
+.s-foot i{width:13px;height:13px;background:var(--or);flex:none}.s-foot hr{flex:1;border:0;border-top:1px solid #777;margin:0}
+.cap{position:fixed;left:-10000px;top:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:30;display:none;flex-direction:column;align-items:center;gap:12px;padding:16px;overflow:auto}
+.modal.on{display:flex}.modal img{width:min(100%,560px);height:auto;border-radius:6px;background:#fff}
+.modal p{color:#fff;margin:0;text-align:center;font-size:14px}
+
+.cap{position:fixed;left:-10000px;top:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:30;display:none;flex-direction:column;align-items:center;gap:12px;padding:16px;overflow:auto}
+.modal.on{display:flex}.modal img{width:min(100%,560px);height:auto;border-radius:6px;background:#fff}
+.modal p{color:#fff;margin:0;text-align:center;font-size:15px;font-weight:600}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 16px 90px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.total{position:static}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mbar.on{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:8;align-items:center;justify-content:space-between;gap:12px;background:#151515;color:#fff;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 14px 30px -12px #0009}
+ .mbar b{font:800 17px var(--d);white-space:nowrap;display:block}.mbar small{display:block;font-size:12.5px;opacity:.75}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.stage{order:-1}.cats{grid-template-columns:minmax(0,1fr)}.og,.how,.steps{grid-template-columns:minmax(0,1fr)}.ch small{display:none}.hero .btns .btn{flex:1 1 auto}}
+@media(max-width:380px){.tiles{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1 data-t="hello">Un design qui fait vendre votre marque.</h1>
+    <p data-t="intro">Graphiste et créatif IA à Casablanca : logos, réseaux sociaux, menus, flyers, visuels IA, sites et applis. Choisissez vos services et recevez votre devis en 1 minute.</p>
+    <div class="btns">
+      <a class="btn pri big" href="#quote" data-t="cta1">Obtenir mon devis gratuit</a>
+      <a class="btn big" href="#services" data-t="cta3">Voir les tarifs</a>
+    </div>
+    <div class="mini" id="links"></div>
+  </div>
+  <div class="stage">
+    <svg class="bg-logo" viewBox="0 0 560 540" aria-hidden="true"><polygon fill="#fff" points="35,25 95,25 95,180 370,180 310,240 265,240 265,290 205,350 205,240 95,240 95,460 35,520"/><polygon fill="#e3262b" points="205,25 530,25 470,85 265,85 265,145 205,145"/></svg>
+    <div class="card" role="img" aria-label="Carte de visite d'Elhassan Ftouhi, graphiste">
+      <div class="top"><div class="kick">GRAPHIC DESIGN<br>SERVICES</div><svg class="logo" viewBox="0 0 560 540" aria-hidden="true"><polygon fill="#fff" points="35,25 95,25 95,180 370,180 310,240 265,240 265,290 205,350 205,240 95,240 95,460 35,520"/><polygon fill="#ff5a3c" points="205,25 530,25 470,85 265,85 265,145 205,145"/></svg></div>
+      <div><div class="nm">ELHASSAN FTOUHI</div><div class="rl">Graphic Designer · AI Creative</div><div class="rl">Casablanca · behance.net/hassanftouhi</div></div>
+    </div>
+  </div>
+</div></header>
+
+<nav class="rail" aria-label="Sections"><div class="wrap">
+  <a class="tab" href="#home" data-v="home" data-t="t1">Accueil</a>
+  <a class="tab" href="#services" data-v="services" data-t="t2">Tarifs</a>
+  <a class="tab hot" href="#quote" data-v="quote" data-t="t3">Mon devis</a>
+  <button class="tab lang" id="lang" type="button" aria-label="Change language">EN</button>
+</div></nav>
+
+<main>
+<section class="view band" id="v-home"><div class="wrap">
+  <h2 data-t="hh">Comment ça marche</h2>
+  <p class="sub" data-t="hs">Trois étapes, sans engagement.</p>
+  <div class="steps">
+    <div class="step"><i></i><div><b data-t="s1">Choisissez vos services</b><span data-t="s1d">Cochez ce dont vous avez besoin, le prix s'affiche directement.</span></div></div>
+    <div class="step"><i></i><div><b data-t="s2">Envoyez-la sur WhatsApp</b><span data-t="s2d">Un message clair avec vos services et l'estimation, en un clic.</span></div></div>
+    <div class="step"><i></i><div><b data-t="s3">Recevez votre devis officiel</b><span data-t="s3d">Je vous réponds avec le devis final, puis on démarre.</span></div></div>
+  </div>
+  <div class="btns" style="margin-top:18px"><a class="btn pri big" href="#quote" data-t="cta2">Commencer mon devis</a></div>
+  <h2 style="margin-top:44px" data-t="askh">Questions fréquentes</h2>
+  <div class="faq" id="faq"></div>
+  <div class="ans" id="ans" aria-live="polite"></div>
+</div></section>
+
+<section class="view band" id="v-services"><div class="wrap">
+  <h2 data-t="svh">Tarifs 2026</h2>
+  <p class="sub" data-t="svs">Prix en dirhams marocains (MAD). Une fourchette (ex. 400 – 800 MAD) dépend de la complexité : le prix exact est fixé après échange.</p>
+  <div class="cats" id="cats"></div>
+  <div class="offers"><div class="oh"><h3 data-t="ofh">Offres spéciales</h3><span data-t="ofs">UN ACHAT · UN BONUS</span></div><div class="og" id="offers"></div></div>
+  <div class="how" id="how"></div>
+  <div class="ctaband"><b data-t="ctab">Prêt ? Composez votre devis en 1 minute.</b><a class="btn pri" href="#quote" data-t="cta1">Obtenir mon devis gratuit</a></div>
+</div></section>
+
+<section class="view band" id="v-quote"><div class="wrap">
+  <h2 data-t="qh">Votre devis gratuit</h2>
+  <p class="sub" data-t="qs">Sans engagement. Le prix final est confirmé ensemble après votre brief.</p>
+  <div class="two">
+    <div>
+      <div class="sh"><i>1</i><span data-t="q1">Choisissez vos services</span></div>
+      <div id="qlist"></div>
+    </div>
+    <aside class="total" id="tbox">
+      <div class="sh"><i>2</i><span data-t="q2">Votre estimation</span></div>
+      <div class="est" id="qtot">—</div>
+      <div class="why" data-t="why">Fourchette selon la complexité du projet.</div>
+      <div class="lines" id="qlines"></div>
+      <label class="urg"><input type="checkbox" id="urgent"><span data-t="urg">Livraison urgente en 24–48 h (+50 %)</span></label>
+      <div class="sh"><i>3</i><span data-t="q3">Envoyez votre demande</span></div>
+      <label class="f"><span data-t="yn">Votre nom ou entreprise *</span><input type="text" id="qname" autocomplete="name"></label>
+      <label class="f"><span data-t="yp">Téléphone (optionnel)</span><input type="tel" id="qphone" autocomplete="tel" inputmode="tel"></label>
+      <a class="btn wa big" id="qwa" href="#" data-t="wa">Envoyer sur WhatsApp</a>
+      <button class="btn big ghost" id="qdl" type="button" data-t="dl">Voir mon devis en image</button>
+      <div class="qerr" id="qerr" aria-live="polite"></div>
+    </aside>
+  </div>
+</div></section>
+</main>
+<div class="mbar" id="mbar"><div><small id="mcount"></small><b id="mtot"></b></div><button class="btn pri" id="mgo" type="button" data-t="next">Continuer</button></div>
+<footer>Elhassan Ftouhi · Casablanca · <a href="https://www.behance.net/hassanftouhi">Behance</a> · <a href="https://www.instagram.com/GHAHASSAANN">Instagram</a> · hassanft777@gmail.com</footer>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal" role="dialog" aria-label="Devis"><p data-t="lp">Appuyez longuement sur l'image pour l'enregistrer ou la partager.</p><img id="mimg" alt="Devis"><button class="btn pri" id="mclose" type="button" data-t="close">Fermer</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+/* ======= EDIT HERE: contact info & prices (MAD) ======= */
+const ME={whatsapp:"+212634364422",email:"hassanft777@gmail.com",behance:"https://www.behance.net/hassanftouhi",instagram:"https://www.instagram.com/GHAHASSAANN"};
+/* item: [EN name, EN detail, FR name, FR detail, min, max, unit, "from"] — min null = price on request; unit: image|page|slide|mo */
+const CATS=[
+ {en:"Branding",fr:"Identité visuelle",items:[
+  ["Logo design","2 concepts, 3 revisions","Création de logo","2 propositions, 3 retouches",400,800],
+  ["Full brand identity","Logo, colors, fonts, brand guide","Identité visuelle complète","Logo, couleurs, typos, charte graphique",1200,2500],
+  ["Business card","Front & back","Carte de visite","Recto-verso",100],
+  ["Stationery set","Letterhead, envelope, card","Papeterie","En-tête, enveloppe, carte",250],
+  ["Logo redesign / refresh","Modernize an existing logo","Refonte de logo","Moderniser un logo existant",300,600]]},
+ {en:"Social Media",fr:"Réseaux sociaux",items:[
+  ["Single post design","Instagram / Facebook","Post unique","Instagram / Facebook",null],
+  ["Story design","9:16 format","Story","Format 9:16",30],
+  ["Monthly pack — 10 posts","Consistent visual line","Pack mensuel — 10 posts","Ligne visuelle cohérente",400,null,"mo"],
+  ["Monthly pack — 20 posts","Posts + stories mix","Pack mensuel — 20 posts","Posts + stories",700,null,"mo"],
+  ["Cover / banner","Facebook, YouTube, LinkedIn","Couverture / bannière","Facebook, YouTube, LinkedIn",80]]},
+ {en:"Print Design",fr:"Print",items:[
+  ["Flyer","One side 150 · two sides 200","Flyer","Recto 150 · recto-verso 200",150,200],
+  ["Poster","A3 / A2 / custom","Affiche","A3 / A2 / sur mesure",150],
+  ["Brochure","Tri-fold or folded A3","Brochure","Trois volets ou A3 plié",350,700],
+  ["Restaurant menu","Depends on number of pages","Menu de restaurant","Selon le nombre de pages",250,600],
+  ["Roll-up / packaging / label","Priced per project","Roll-up / packaging / étiquette","Prix selon le projet",200,null,"","from"]]},
+ {en:"Digital & Extras",fr:"Digital & extras",items:[
+  ["Website / app UI mockup","Per page / screen","Maquette site / appli","Par page ou écran",250,null,"page"],
+  ["Presentation design","Per slide","Présentation","Par slide",30,null,"slide"],
+  ["Photo retouching","Per image","Retouche photo","Par image",20,null,"image"],
+  ["Extra revision","Beyond those included","Retouche supplémentaire","Au-delà de celles incluses",40]]},
+ {en:"AI Creation",fr:"Création IA",tiles:1,note:{en:"AI tools + real design skills",fr:"Outils IA + vrai savoir-faire design"},fine:{en:"AI prices include the paid AI tools and generations used for your project.",fr:"Les prix IA incluent les outils et générations IA payants utilisés pour votre projet."},items:[
+  ["AI visuals & illustrations","Custom images for ads, posts and campaigns","Visuels & illustrations IA","Images sur mesure pour pubs, posts et campagnes",60,null,"image"],
+  ["AI product shots & mockups","Products placed in realistic scenes","Photos produit & mockups IA","Vos produits mis en scène de façon réaliste",80,null,"image"],
+  ["AI video & animation","Short clips for reels and ads, up to 15 s","Vidéo & animation IA","Clips courts pour reels et pubs, jusqu'à 15 s",200,500],
+  ["AI visuals pack","10 AI visuals per month for social media","Pack visuels IA","10 visuels IA par mois pour vos réseaux",450,null,"mo"]]},
+ {en:"Websites & Apps with AI",fr:"Sites & applis avec l'IA",tiles:1,note:{en:"Designed by me, built faster with AI",fr:"Conçus par moi, développés plus vite grâce à l'IA"},fine:{en:"Domain name and hosting not included. Prices include the paid AI tools used.",fr:"Nom de domaine et hébergement non inclus. Les prix incluent les outils IA payants utilisés."},items:[
+  ["Landing page","One responsive page to present your offer","Landing page","Une page adaptée mobile pour présenter votre offre",800,1500],
+  ["Business website","Up to 5 pages, mobile-friendly","Site vitrine","Jusqu'à 5 pages, adapté mobile",1500,3000],
+  ["Web or mobile app","Simple app with your main features","Appli web ou mobile","Appli simple avec vos fonctions principales",4000,null,"","from"],
+  ["Maintenance","Updates, fixes and small changes","Maintenance","Mises à jour, corrections, petits changements",150,null,"mo"]]}
+];
+const OFFERS={en:[["Order a full brand identity","Business card design","FREE"],["Order a logo","Stationery set","50% OFF"],["Take the 20-post monthly pack","2 AI visuals included","FREE"]],fr:[["Pour une identité visuelle complète","Carte de visite","OFFERTE"],["Pour un logo","Papeterie","-50 %"],["Avec le pack mensuel 20 posts","2 visuels IA inclus","OFFERTS"]]};
+const HOW={en:["How it works","<b>50% deposit</b> to start, balance on delivery.","<b>2 revisions</b> included unless stated otherwise.","<b>Delivery:</b> 2–5 working days for most projects.","<b>Files:</b> PNG, JPG, PDF. Source files (AI / PSD) +30%.","<b>Printing</b> not included — quote on request.","<b>Custom project?</b> Ask for a personalised quote."],fr:["Conditions","<b>50 % d'acompte</b> pour démarrer, le reste à la livraison.","<b>2 retouches</b> incluses, sauf mention contraire.","<b>Délai :</b> 2 à 5 jours ouvrables pour la plupart des projets.","<b>Fichiers :</b> PNG, JPG, PDF. Fichiers sources (AI / PSD) +30 %.","<b>Impression</b> non incluse — devis sur demande.","<b>Projet sur mesure ?</b> Demandez un devis personnalisé."]};
+const FAQ=[
+ {fr:"Combien coûte un logo ?",en:"How much is a logo?",a:{fr:"Un logo coûte <b>400 à 800 MAD</b> (2 propositions, 3 retouches). L'identité complète (logo, couleurs, typos, charte) : <b>1 200 à 2 500 MAD</b>, avec la carte de visite offerte.",en:"A logo is <b>400–800 MAD</b> (2 concepts, 3 revisions). A full brand identity (logo, colors, fonts, brand guide) is <b>1,200–2,500 MAD</b>, with a free business card design."}},
+ {fr:"Quels sont les délais ?",en:"How long does it take?",a:{fr:"<b>2 à 5 jours ouvrables</b> pour la plupart des projets. En urgence (24–48 h) : <b>+50 %</b>.",en:"<b>2–5 working days</b> for most projects. Urgent (24–48 h): <b>+50%</b>."}},
+ {fr:"Comment se passe le paiement ?",en:"How does payment work?",a:{fr:"<b>50 % d'acompte</b> pour démarrer, le reste à la livraison. Vous recevez une facture.",en:"<b>50% deposit</b> to start, balance on delivery. You get an invoice."}},
+ {fr:"Pourquoi une fourchette de prix ?",en:"Why a price range?",a:{fr:"Le prix dépend de la complexité (nombre de pages, détails, recherches). On le fixe ensemble après votre brief — <b>jamais au-dessus de la fourchette</b> sans votre accord.",en:"The price depends on complexity (pages, detail, research). We fix it together after your brief — <b>never above the range</b> without your approval."}},
+ {fr:"Vous faites des visuels IA ?",en:"Do you make AI visuals?",a:{fr:"Oui : visuels IA <b>60 MAD / image</b>, photos produit IA <b>80 MAD / image</b>, vidéos courtes <b>200–500 MAD</b>, pack mensuel <b>450 MAD</b>.",en:"Yes: AI visuals <b>60 MAD / image</b>, AI product shots <b>80 MAD / image</b>, short videos <b>200–500 MAD</b>, monthly pack <b>450 MAD</b>."}},
+ {fr:"Je peux voir vos projets ?",en:"Can I see your work?",a:{fr:"Oui — mon portfolio est sur <a href='https://www.behance.net/hassanftouhi'><b>Behance</b></a> et mes nouveautés sur <a href='https://www.instagram.com/GHAHASSAANN'><b>Instagram</b></a>.",en:"Yes — my portfolio is on <a href='https://www.behance.net/hassanftouhi'><b>Behance</b></a> and recent work on <a href='https://www.instagram.com/GHAHASSAANN'><b>Instagram</b></a>."}}
+];
+const T={en:{hello:"Design that makes your brand sell.",intro:"Graphic designer and AI creative in Casablanca: logos, social media, menus, flyers, AI visuals, websites and apps. Pick your services and get your quote in 1 minute.",cta1:"Get my free quote",cta3:"See prices",t1:"Home",t2:"Prices",t3:"My quote",hh:"How it works",hs:"Three steps, no commitment.",s1:"Choose your services",s1d:"Tick what you need, the price shows right away.",s2:"Send it on WhatsApp",s2d:"A clear message with your services and the estimate, in one tap.",s3:"Get your official quote",s3d:"I reply with the final quote, then we start.",cta2:"Start my quote",askh:"Frequently asked questions",svh:"Prices 2026",svs:"Prices in Moroccan dirham (MAD). A range (e.g. 400 – 800 MAD) depends on complexity: the exact price is set after we talk.",ofh:"Special offers",ofs:"BUY ONE · GET A BONUS",ctab:"Ready? Build your quote in 1 minute.",qh:"Your free quote",qs:"No commitment. The final price is confirmed together after your brief.",q1:"Choose your services",q2:"Your estimate",why:"Range depends on project complexity.",urg:"Urgent delivery in 24–48 h (+50%)",q3:"Send your request",yn:"Your name or company *",yp:"Phone (optional)",dl:"See my quote as an image",then:"then",wa:"Send on WhatsApp",next:"Continue",lp:"Press and hold the image to save or share it.",close:"Close"},fr:{}};
+/* ======= end of edit zone ======= */
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem("ef_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ef_"+k,JSON.stringify(v))}catch(e){}}};
+let L=store.get("lang","fr");
+document.querySelectorAll("[data-t]").forEach(e=>T.fr[e.dataset.t]=e.innerHTML);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=v=>Math.round(v).toLocaleString(L=="en"?"en-US":"fr-FR").replace(/ | /g," ");
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
+const ALL=[];CATS.forEach((c,ci)=>c.items.forEach((it,ii)=>ALL.push({id:ci+"-"+ii,ci,en:it[0],den:it[1],fr:it[2],dfr:it[3],min:it[4],max:it[5]||null,u:it[6]||"",from:it[7]=="from"})));
+const nm=s=>L=="en"?s.en:s.fr, dt=s=>L=="en"?s.den:s.dfr;
+const UN={en:{image:"image",page:"page",slide:"slide",mo:"month"},fr:{image:"image",page:"page",slide:"slide",mo:"mois"}};
+const unit=s=>s.u?" / "+UN[L][s.u]:"";
+const priceTxt=s=>s.min==null?(L=="en"?"On request":"Sur demande"):(s.from?(L=="en"?"From ":"Dès "):"")+(s.max?`${nf(s.min)} – ${nf(s.max)}`:nf(s.min))+" MAD"+unit(s);
+/* links */
+{const be='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.2 11.3c.9-.4 1.4-1.1 1.4-2.2C9.6 7 8 6 6 6H1v12h5.2c2.2 0 4-1.1 4-3.4 0-1.5-.7-2.7-2-3.3zM3.3 8h2.4c.9 0 1.6.3 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.3V8zm2.7 8H3.3v-3.2H6c1.1 0 1.8.5 1.8 1.6S7 16 6 16zm11.3-6.8c-2.7 0-4.4 1.9-4.4 4.4 0 2.6 1.6 4.4 4.4 4.4 2 0 3.4-.9 4-2.9h-2.1c-.2.7-1 1.1-1.8 1.1-1.3 0-2-.8-2.1-2.1H22c.2-2.7-1.3-4.9-4.7-4.9zm-2 3.5c.1-1.1.8-1.8 1.9-1.8s1.7.7 1.8 1.8h-3.7zM15 6.8h5v1.4h-5z"/></svg>',ig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',ml='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+ $("#links").innerHTML=`<a href="${ME.behance}">${be} Portfolio Behance</a><a href="${ME.instagram}">${ig} Instagram</a><a href="mailto:${ME.email}">${ml} ${ME.email}</a>`+(ME.whatsapp?`<a href="https://wa.me/${ME.whatsapp.replace(/\D/g,"")}">WhatsApp ${esc(ME.whatsapp)}</a>`:"")}
+/* price list */
+function cats(){$("#cats").innerHTML=CATS.map((c,ci)=>{const its=ALL.filter(s=>s.ci==ci);const head=`<div class="ch">${c[L]}${c.note?`<small>${c.note[L]}</small>`:""}</div>`;
+ if(c.tiles)return`<div class="wide">${head}<div class="tiles">${its.map(s=>`<div class="tile"><b>${nm(s)}</b><span>${dt(s)}</span><div class="pr">${priceTxt(s)}</div></div>`).join("")}</div><div class="fine">${c.fine[L]}</div></div>`;
+ return`<div>${head}${its.map(s=>`<div class="pl"><div><b>${nm(s)}</b><span>${dt(s)}</span></div><div class="pr">${priceTxt(s)}</div></div>`).join("")}${ci==3?`<div class="pl"><div><b>${L=="en"?"Urgent delivery":"Livraison urgente"}</b><span>${L=="en"?"Within 24–48 h":"Sous 24–48 h"}</span></div><div class="pr">+50 %</div></div>`:""}</div>`}).join("");
+ $("#offers").innerHTML=OFFERS[L].map(o=>`<div>${o[0]}<b>${o[1]}</b><em>${o[2]}</em></div>`).join("");
+ const h=HOW[L];$("#how").innerHTML=`<h3>${h[0]}</h3>`+h.slice(1).map(x=>`<div>${x}</div>`).join("")}
+let ansI=0;
+function faq(){$("#faq").innerHTML=FAQ.map((f,i)=>`<button class="chip" type="button" aria-pressed="${i==ansI}" data-i="${i}">${f[L].replace(" ?","&nbsp;?")}</button>`).join("");$("#ans").innerHTML=FAQ[ansI].a[L]}
+$("#faq").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ansI=+b.dataset.i;faq()});
+/* quote */
+let Q=store.get("quote3",{});const OPEN=new Set([0]);
+const DV=store.get("dv",null)||(()=>{const d=new Date(),v=`DV-${String(d.getFullYear()).slice(2)}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-${Math.floor(100+Math.random()*900)}`;store.set("dv",v);return v})();
+function qRender(){$("#qlist").innerHTML=CATS.map((c,ci)=>{const its=ALL.filter(s=>s.ci==ci),n=its.filter(s=>Q[s.id]).length;
+ return`<details class="acc" data-c="${ci}" ${OPEN.has(ci)||n?"open":""}><summary>${c[L]}${n?`<span class="cnt">${n}</span>`:""}</summary>${its.map(s=>`<div class="it${Q[s.id]?" on":""}"><input type="checkbox" id="c${s.id}" data-id="${s.id}" ${Q[s.id]?"checked":""}><label for="c${s.id}"><b>${nm(s)}</b><span>${dt(s)}</span></label><div class="pr">${priceTxt(s)}</div>${Q[s.id]?`<div class="qty"><span>${L=="en"?"Quantity":"Quantité"}</span><button type="button" data-m="${s.id}" aria-label="−">−</button><output>${Q[s.id]}</output><button type="button" data-p="${s.id}" aria-label="+">+</button><span>${s.u?UN[L][s.u]+(Q[s.id]>1&&L=="fr"&&s.u!="mo"?"s":""):""}</span></div>`:""}</div>`).join("")}</details>`}).join("");qTot()}
+function calc(){const sel=ALL.filter(s=>Q[s.id]);const k=$("#urgent").checked?1.5:1;let lo=0,hi=0,ask=0;sel.forEach(s=>{if(s.min==null){ask=1;return}lo+=s.min*Q[s.id];hi+=(s.max||s.min)*Q[s.id]});return{sel,lo:lo*k,hi:hi*k,ask,k}}
+const range=c=>c.lo==c.hi?`${nf(c.lo)} MAD`:`${nf(c.lo)} – ${nf(c.hi)} MAD`;
+function qMsg(c){const en=L=="en",n=$("#qname").value.trim(),ph=$("#qphone").value.trim(),HR="━━━━━━━━━━━━━━━━";
+ const it=c.sel.map(s=>`• ${Q[s.id]} × ${nm(s)} — ${s.min==null?(en?"on request":"sur demande"):(s.max?`${nf(s.min*Q[s.id])} – ${nf(s.max*Q[s.id])}`:nf(s.min*Q[s.id]))+" MAD"+(s.u=="mo"?" / "+UN[L].mo:"")}`);
+ if(c.k>1)it.push(en?"• Urgent delivery 24–48 h (+50%)":"• Livraison urgente 24–48 h (+50 %)");
+ return [`*${en?"QUOTE":"DEVIS"} ${DV}*`,"_Elhassan Ftouhi · Graphic Designer · AI Creative_",HR,`*Client :* ${n||"—"}`,...(ph?[`*${en?"Phone":"Tél"} :* ${ph}`]:[]),`*Date :* ${new Date().toLocaleDateString(en?"en-GB":"fr-FR")}`,HR,`*${en?"SERVICES":"SERVICES"}*`,...it,HR,`*${en?"ESTIMATE":"ESTIMATION"} : ${range(c)}*`,`${en?"Deposit 50%":"Acompte 50 %"} : ${nf(c.lo/2)} MAD`,...(c.ask?[en?"_+ some items on request_":"_+ certains éléments sur demande_"]:[]),HR,en?"Thank you, I look forward to your reply.":"Merci, j'attends votre retour."].join("\n")}
+function qTot(){const c=calc(),has=c.sel.length;$("#qtot").textContent=has?range(c):"—";
+ $("#qlines").innerHTML=has?c.sel.map(s=>`${Q[s.id]} × ${esc(nm(s))}`).join("<br>")+(c.ask?`<br><i>${L=="en"?"+ some items priced on request":"+ certains éléments sur demande"}</i>`:""):(L=="en"?"Tick at least one service on the left.":"Cochez au moins un service.");
+ $("#mbar").classList.toggle("on",!!has&&location.hash=="#quote"&&!(typeof boxSeen!="undefined"&&boxSeen));$("#mcount").textContent=has?(L=="en"?`${c.sel.length} service${c.sel.length>1?"s":""} selected`:`${c.sel.length} service${c.sel.length>1?"s":""} choisi${c.sel.length>1?"s":""}`):"";$("#mtot").textContent=has?range(c):"";
+ $("#qdl").disabled=!has;
+ const msg=qMsg(c);$("#qwa").href=ME.whatsapp?`https://wa.me/${ME.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;store.set("quote3",Q)}
+$("#qlist").addEventListener("change",e=>{const c=e.target;if(!c.dataset.id)return;OPEN.add(+c.dataset.id.split("-")[0]);if(c.checked)Q[c.dataset.id]=1;else delete Q[c.dataset.id];qRender()});
+$("#qlist").addEventListener("click",e=>{const b=e.target.closest("[data-m],[data-p]");if(!b)return;const id=b.dataset.m||b.dataset.p;Q[id]=Math.max(1,(Q[id]||1)+(b.dataset.p?1:-1));OPEN.add(+id.split("-")[0]);qRender()});
+$("#qlist").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.c!=null){d.open?OPEN.add(+d.dataset.c):OPEN.delete(+d.dataset.c)}},true);
+$("#urgent").addEventListener("change",qTot);$("#qname").addEventListener("input",()=>{$("#qerr").textContent="";qTot()});$("#qphone").addEventListener("input",qTot);
+let boxSeen=false;const io=new IntersectionObserver(es=>{boxSeen=es[0].isIntersecting;qTot()});io.observe($("#tbox"));
+$("#mgo").onclick=()=>{$("#tbox").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#qname").focus({preventScroll:true}),500)};
+$("#qwa").addEventListener("click",e=>{if(!needName())e.preventDefault()});
+/* quote image */
+const LOGO='<svg viewBox="0 0 560 540"><polygon fill="#fff" points="35,25 95,25 95,180 370,180 310,240 265,240 265,290 205,350 205,240 95,240 95,460 35,520"/><polygon fill="#e3262b" points="205,25 530,25 470,85 265,85 265,145 205,145"/></svg>';
+function devisHTML(c){const en=L=="en",d=new Date(),dd=x=>`${String(x.getDate()).padStart(2,"0")}/${String(x.getMonth()+1).padStart(2,"0")}/${x.getFullYear()}`,v=new Date(d);v.setDate(v.getDate()+15);
+ const rng=(a,b)=>a==b?nf(a):`${nf(a)} – ${nf(b)}`;
+ const rows=c.sel.map(s=>`<tr><td><b>${esc(nm(s))}</b>${esc(dt(s))}</td><td class="c">${Q[s.id]}${s.u?`<small>${UN[L][s.u]}</small>`:""}</td><td class="c">${s.min==null?(en?"On request":"Sur demande"):esc(priceTxt(s).replace(/ MAD.*$/,""))}</td><td class="c">${s.min==null?"—":rng(s.min*Q[s.id],(s.max||s.min)*Q[s.id])}</td></tr>`).join("")+(c.k>1?`<tr><td><b>${en?"Urgent delivery":"Livraison urgente"}</b>24–48 h</td><td class="c">1</td><td class="c">+50%</td><td class="c">${rng(c.lo/3,c.hi/3)}</td></tr>`:"");
+ const pad=Math.max(0,4-c.sel.length-(c.k>1?1:0));
+ return `<div class="s-head"><div><div class="s-kick">GRAPHIC DESIGN SERVICES</div><div class="s-title">${en?"QUOTE":"DEVIS"}</div></div>${LOGO}<div class="s-me"><b>ELHASSAN FTOUHI</b><div>Graphic Designer · AI Creative<br>${en?"Prices in MAD (Moroccan dirham)":"Prix en MAD (dirham marocain)"}</div></div></div>
+ <div class="s-body"><div class="s-meta"><div><small>${en?"Quote No:":"N° devis :"}</small><b>${DV}</b></div><div><small>Date :</small><b>${dd(d)}</b></div><div><small>${en?"Valid until:":"Valable jusqu'au :"}</small><b>${dd(v)}</b></div><div><small>${en?"Status:":"Statut :"}</small><span class="st" style="background:#fbd3c3;color:#b3361a">${en?"ESTIMATE":"ESTIMATION"}</span></div></div>
+ <div class="s-two"><div class="s-from"><div class="s-h">${en?"From":"De"}</div><b>Elhassan Ftouhi</b><div>Graphic Designer · AI Creative<br>Casablanca, ${en?"Morocco":"Maroc"}<br>${ME.email}</div></div>
+ <div class="s-to"><div class="s-h">${en?"For":"Pour"}</div><div><span>Client :</span><b>${esc($("#qname").value.trim())}</b></div><div><span>${en?"Phone:":"Tél :"}</span><b>${esc($("#qphone").value.trim())}</b></div></div></div>
+ <div class="s-h">${en?"Services &amp; Charges":"Services &amp; tarifs"}</div>
+ <table class="s-tab"><thead><tr><th>Description</th><th style="width:96px">${en?"Qty":"Qté"}</th><th style="width:150px">${en?"Unit Price (MAD)":"Prix unit. (MAD)"}</th><th style="width:150px">Total (MAD)</th></tr></thead><tbody>${rows}${"<tr><td></td><td></td><td></td><td></td></tr>".repeat(pad)}</tbody></table>
+ <div class="s-bot"><div class="s-notes"><div class="s-h">${en?"Terms":"Conditions"}</div><ul>${(en?["Estimate — final price confirmed after your brief.","50% deposit to start, balance on delivery.","2 revisions included. Files: PNG, JPG, PDF.","Valid for 15 days."]:["Estimation — prix final confirmé après votre brief.","50 % d'acompte au démarrage, le reste à la livraison.","2 retouches incluses. Fichiers : PNG, JPG, PDF.","Valable 15 jours."]).map(x=>`<li>${x}</li>`).join("")}${c.ask?`<li>${en?"Some items priced on request.":"Certains éléments sur demande."}</li>`:""}</ul></div>
+ <div class="s-tot"><div><span>${en?"From:":"À partir de :"}</span><span>${nf(c.lo)}<em>MAD</em></span></div><div><span>${en?"Up to:":"Jusqu'à :"}</span><span>${nf(c.hi)}<em>MAD</em></span></div><div class="tt"><span>${en?"Estimate":"Estimation"}</span><span><strong style="font-size:20px;white-space:nowrap">${range(c).replace(" MAD","")}</strong><em>MAD</em></span></div><div class="bd"><span>${en?"Deposit 50%:":"Acompte 50 % :"}</span><span>${nf(c.lo/2)} MAD</span></div></div></div></div>
+ <div class="s-foot"><i></i><hr><span>Designed by Elhassan Ftouhi · ${ME.email}</span></div>`}
+const needName=()=>{const er=$("#qerr");er.className="qerr";if(!calc().sel.length){er.textContent=L=="en"?"Tick at least one service first.":"Cochez d'abord au moins un service.";return false}if(!$("#qname").value.trim()){er.textContent=L=="en"?"Write your name first.":"Écrivez d'abord votre nom.";$("#qname").focus();return false}er.textContent="";return true};
+$("#qdl").onclick=async()=>{if(!needName())return;const c=calc(),er=$("#qerr");
+ if(!window.html2canvas){er.textContent=L=="en"?"Please reload the page.":"Rechargez la page.";return}
+ er.className="done";er.textContent=L=="en"?"Preparing your quote…":"Préparation de votre devis…";let cap;
+ try{await document.fonts.ready;cap=document.createElement("div");cap.className="cap";cap.innerHTML=`<div class="sheet">${devisHTML(c)}</div>`;document.body.appendChild(cap);
+  const cv=await html2canvas(cap.firstElementChild,{scale:2,backgroundColor:"#f6f4f1",logging:false});
+  $("#mimg").src=cv.toDataURL("image/jpeg",.9);$("#modal").classList.add("on");er.textContent=""}
+ catch(e){er.className="qerr";er.textContent=L=="en"?"Couldn't create the image, try again.":"Impossible de créer l'image, réessayez."}finally{cap&&cap.remove()}};
+$("#mclose").onclick=()=>$("#modal").classList.remove("on");
+/* routing + language */
+function route(){let v=(location.hash||"#home").slice(1);if(v=="profile")v="home";const ok=["home","services","quote"].includes(v)?v:"home";document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id=="v-"+ok));document.querySelectorAll(".tab[data-v]").forEach(t=>t.setAttribute("aria-current",t.dataset.v==ok));qTot();
+ if(location.hash&&ok!="home"){const r=document.querySelector(".rail");scrollTo({top:r.offsetTop,behavior:"smooth"})}}
+function lang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>{const v=T[L][e.dataset.t];if(v!=null)e.innerHTML=v});$("#lang").textContent=L=="fr"?"EN":"FR";faq();cats();qRender()}
+$("#lang").onclick=()=>{L=L=="fr"?"en":"fr";store.set("lang",L);lang()};
+addEventListener("hashchange",route);lang();route();
+}
+</script>
+</body>
+</html>
