@@ -1,0 +1,19 @@
+oncf.png (41591 bytes) <- https://commons.wikimedia.org/wiki/Special:FilePath/Logo-oncf.png?width=800
+saint-gobain.png (21775 bytes) <- https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Gobain_Logo_2025.png?width=800
+krups.svg (10962 bytes) <- https://commons.wikimedia.org/wiki/Special:FilePath/Krups_Logo.svg?width=800
+cih.png (35256 bytes) <- https://commons.wikimedia.org/wiki/Special:FilePath/Cih-bank.png?width=800
+paypal.svg (24930 bytes) <- https://commons.wikimedia.org/wiki/Special:FilePath/PayPal.svg?width=800
+attijari-wvl FAILED https://cdn.worldvectorlogo.com/logos/attijariwafa-bank.svg: HTTP Error 404: Not Found
+cih-wvl FAILED https://cdn.worldvectorlogo.com/logos/cih-bank.svg: HTTP Error 404: Not Found
+oncf-wvl FAILED https://cdn.worldvectorlogo.com/logos/oncf.svg: HTTP Error 404: Not Found
+paypal-wvl.svg (3957 bytes) <- https://cdn.worldvectorlogo.com/logos/paypal-3.svg
+saint-gobain-wvl.svg (4861 bytes) <- https://cdn.worldvectorlogo.com/logos/saint-gobain.svg
+krups-wvl.svg (1503 bytes) <- https://cdn.worldvectorlogo.com/logos/krups.svg
+microcodes: page FAILED https://www.microcodes.ma: The read operation timed out
+walili: page FAILED https://walili.ma: <urlopen error [Errno -5] No address associated with hostname>
+primos-0.png (10183 bytes) <- https://primos.ma/_next/image?url=%2Fimages%2Flogo.png&w=256&q=75
+primos-1.png (23159 bytes) <- https://primos.ma/apple-touch-icon.png
+b40: page FAILED https://b40.ma: <urlopen error [Errno -2] Name or service not known>
+qotrob: page FAILED https://www.qotrob.com: <urlopen error [Errno -2] Name or service not known>
+shiru: page FAILED https://shiru.ma: <urlopen error timed out>
+attijari: page FAILED https://www.attijariwafabank.com: HTTP Error 403: Forbidden
