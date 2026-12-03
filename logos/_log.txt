@@ -1,0 +1,17 @@
+oncf FAILED https://commons.wikimedia.org/wiki/Special:FilePath/Logo-oncf.png: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)
+saint-gobain FAILED https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Gobain_Logo_2025.png: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)
+krups FAILED https://commons.wikimedia.org/wiki/Special:FilePath/Krups_Logo.svg: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)
+cih FAILED https://commons.wikimedia.org/wiki/Special:FilePath/Cih-bank.png: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)
+paypal FAILED https://commons.wikimedia.org/wiki/Special:FilePath/PayPal.svg: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)
+attijari: page FAILED https://www.attijariwafabank.com/fr: HTTP Error 403: Forbidden
+japngo-0.png (54300 bytes) <- https://japngo.ma/img/photo-001.png
+japngo-1.png (54300 bytes) <- https://japngo.ma/img/photo-001.png
+japngo-2.png (62171 bytes) <- https://japngo.ma/img/favicon-mark-share.png
+gameover-0.png (127524 bytes) <- https://gameover.ma/_next/image?url=%2Fimages%2Fgameover-logo-transparent.png&w=3840&q=75
+gameover-1.png (127524 bytes) <- https://gameover.ma/_next/image?url=%2Fimages%2Fgameover-logo-transparent.png&w=3840&q=75
+gameover-2.webp (152008 bytes) <- https://gameover.ma/assets/homepage/hero/desktop-slider.webp
+microcodes: page FAILED https://microcodes.ma: The read operation timed out
+shiru-0.png (76259 bytes) <- https://glovoapp.com/opengraph-image.png
+shiru-1.png (8791 bytes) <- https://glovoapp.com/apple-icon.png
+walili: page FAILED https://www.walili.ma: <urlopen error timed out>
+qotrob: page FAILED https://qotrob.ma: <urlopen error [Errno -2] Name or service not known>
