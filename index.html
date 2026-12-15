@@ -18,6 +18,25 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b);over
 h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(26px,4vw,38px);font-weight:800}
 a{color:inherit}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(22px,4vw,56px);align-items:center;margin-bottom:56px}
+.about .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#111}
+.about .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.phw{position:relative;padding:0 34px 34px 0}.ph2{position:absolute;right:0;bottom:0;width:38%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:5px solid var(--bg);box-shadow:0 14px 34px rgba(0,0,0,.25)}.ph2 img{width:100%;height:100%;object-fit:cover;display:block}
+.about .ph span{position:absolute;left:14px;bottom:14px;background:var(--or);color:#fff;font:800 12px var(--d);letter-spacing:.12em;padding:8px 12px;border-radius:999px}
+.about .kick{color:var(--or);font:800 12px var(--d);letter-spacing:.16em;text-transform:uppercase}
+.about h2{margin:8px 0 6px}
+.about .lead{font-size:17px;line-height:1.6;color:var(--mute);margin:0 0 18px}
+.about .lead b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.stats div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stats b{display:block;font:800 28px/1 var(--d);color:var(--or)}
+.stats span{font-size:13px;color:var(--mute)}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin:0 0 22px;padding:0;list-style:none}
+.why li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.why li:before{content:"";flex:none;width:8px;height:8px;margin-top:7px;background:var(--or);border-radius:2px}
+.why b{display:block}
+.why span{color:var(--mute);font-size:14px}
+@media(max-width:640px){.about{grid-template-columns:minmax(0,1fr)}.phw{max-width:360px}.why{grid-template-columns:minmax(0,1fr)}.stats b{font-size:22px}}
 .band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
@@ -237,6 +256,26 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 16px 90px
 
 <main>
 <section class="view band" id="v-home"><div class="wrap">
+  <div class="about" id="about">
+    <div class="phw"><div class="ph"><img src="brand/me.jpg" alt="Elhassan Ftouhi" loading="lazy"><span>HF AGENCY</span></div><div class="ph2"><img src="brand/me2.jpg" alt="Elhassan Ftouhi" loading="lazy"></div></div>
+    <div>
+      <div class="kick" data-t="abk">Qui suis-je</div>
+      <h2 data-t="abh">Elhassan Ftouhi, graphiste & créatif IA à Casablanca</h2>
+      <p class="lead" data-t="abp">Depuis <b>plus de 10 ans</b>, j'aide les marques à se démarquer : logos, identités visuelles, réseaux sociaux, print, reels et sites web. Des commerces locaux aux grandes marques comme <b>ONCF, Saint-Gobain ou Krups</b>, chaque projet est pensé pour <b>attirer des clients</b>, pas seulement pour être beau.</p>
+      <div class="stats">
+        <div><b>10+</b><span data-t="st1">ans d'expérience</span></div>
+        <div><b>25+</b><span data-t="st2">marques accompagnées</span></div>
+        <div><b>1</b><span data-t="st3">contact unique, de A à Z</span></div>
+      </div>
+      <ul class="why">
+        <li><div><b data-t="w1">Expérience réelle</b><span data-t="w1d">Grandes marques et commerces locaux, je connais le marché marocain.</span></div></li>
+        <li><div><b data-t="w2">Design + IA</b><span data-t="w2d">Le savoir-faire d'un designer, la rapidité des outils IA.</span></div></li>
+        <li><div><b data-t="w3">Tout au même endroit</b><span data-t="w3d">Logo, posts, reels, print et site web : une seule personne à contacter.</span></div></li>
+        <li><div><b data-t="w4">Prix clairs</b><span data-t="w4d">Tarifs affichés et devis en 1 minute, sans surprise.</span></div></li>
+      </ul>
+      <div class="btns"><a class="btn pri" href="#quote" data-t="abc1">Demander un devis</a><a class="btn" href="https://www.behance.net/hassanftouhi" target="_blank" rel="noopener" data-t="abc2">Voir mon portfolio</a></div>
+    </div>
+  </div>
   <h2 data-t="hh">Comment ça marche</h2>
   <p class="sub" data-t="hs">Trois étapes, sans engagement.</p>
   <div class="steps">
@@ -348,7 +387,7 @@ const FAQ=[
  {fr:"Vous faites des visuels IA ?",en:"Do you make AI visuals?",a:{fr:"Oui : visuels IA <b>60 MAD / image</b>, photos produit IA <b>80 MAD / image</b>, vidéos courtes <b>200–500 MAD</b>, pack mensuel <b>450 MAD</b>.",en:"Yes: AI visuals <b>60 MAD / image</b>, AI product shots <b>80 MAD / image</b>, short videos <b>200–500 MAD</b>, monthly pack <b>450 MAD</b>."}},
  {fr:"Je peux voir vos projets ?",en:"Can I see your work?",a:{fr:"Oui — mon portfolio est sur <a href='https://www.behance.net/hassanftouhi'><b>Behance</b></a> et mes nouveautés sur <a href='https://www.instagram.com/by_hf7'><b>Instagram</b></a>.",en:"Yes — my portfolio is on <a href='https://www.behance.net/hassanftouhi'><b>Behance</b></a> and recent work on <a href='https://www.instagram.com/by_hf7'><b>Instagram</b></a>."}}
 ];
-const T={en:{hello:"Design that makes your brand sell.",intro:"Graphic designer and AI creative in Casablanca: logos, social media, menus, flyers, AI visuals, websites and apps. Pick your services and get your quote in 1 minute.",cta1:"Get my free quote",cta3:"See prices",t1:"Home",t2:"Prices",t3:"My quote",hh:"How it works",hs:"Three steps, no commitment.",s1:"Choose your services",s1d:"Tick what you need, the price shows right away.",s2:"Send it on WhatsApp",s2d:"A clear message with your services and the estimate, in one tap.",s3:"Get your official quote",s3d:"I reply with the final quote, then we start.",cta2:"Start my quote",askh:"Frequently asked questions",svh:"Prices 2026",svs:"Prices in Moroccan dirham (MAD). A range (e.g. 400 – 800 MAD) depends on complexity: the exact price is set after we talk.",ofh:"Special offers",ofs:"BUY ONE · GET A BONUS",ctab:"Ready? Build your quote in 1 minute.",qh:"Your free quote",qs:"No commitment. The final price is confirmed together after your brief.",q1:"Choose your services",q2:"Your estimate",why:"Range depends on project complexity.",urg:"Urgent delivery in 24–48 h (+50%)",q3:"Approve & send",yn:"Your name or company *",yp:"Phone (optional)",dl:"Download my quote PDF",then:"then",wa:"Send on WhatsApp",acc:"I approve this quote",trust:"They trust us",payl:"Payment",then:"then",next:"Continue",lp:"Press and hold the image to save or share it.",close:"Close"},fr:{}};
+const T={en:{abk:"About me",abh:"Elhassan Ftouhi, graphic designer & AI creative in Casablanca",abp:"For <b>over 10 years</b>, I have helped brands stand out: logos, brand identities, social media, print, reels and websites. From local businesses to big brands like <b>ONCF, Saint-Gobain and Krups</b>, every project is built to <b>bring you clients</b>, not just to look good.",st1:"years of experience",st2:"brands served",st3:"contact, start to finish",w1:"Real experience",w1d:"Big brands and local businesses, I know the Moroccan market.",w2:"Design + AI",w2d:"A designer's craft with the speed of AI tools.",w3:"All in one place",w3d:"Logo, posts, reels, print and website: one person to contact.",w4:"Clear prices",w4d:"Prices shown up front and a quote in 1 minute, no surprises.",abc1:"Request a quote",abc2:"See my portfolio",hello:"Design that makes your brand sell.",intro:"Graphic designer and AI creative in Casablanca: logos, social media, menus, flyers, AI visuals, websites and apps. Pick your services and get your quote in 1 minute.",cta1:"Get my free quote",cta3:"See prices",t1:"Home",t2:"Prices",t3:"My quote",hh:"How it works",hs:"Three steps, no commitment.",s1:"Choose your services",s1d:"Tick what you need, the price shows right away.",s2:"Send it on WhatsApp",s2d:"A clear message with your services and the estimate, in one tap.",s3:"Get your official quote",s3d:"I reply with the final quote, then we start.",cta2:"Start my quote",askh:"Frequently asked questions",svh:"Prices 2026",svs:"Prices in Moroccan dirham (MAD). A range (e.g. 400 – 800 MAD) depends on complexity: the exact price is set after we talk.",ofh:"Special offers",ofs:"BUY ONE · GET A BONUS",ctab:"Ready? Build your quote in 1 minute.",qh:"Your free quote",qs:"No commitment. The final price is confirmed together after your brief.",q1:"Choose your services",q2:"Your estimate",why:"Range depends on project complexity.",urg:"Urgent delivery in 24–48 h (+50%)",q3:"Approve & send",yn:"Your name or company *",yp:"Phone (optional)",dl:"Download my quote PDF",then:"then",wa:"Send on WhatsApp",acc:"I approve this quote",trust:"They trust us",payl:"Payment",then:"then",next:"Continue",lp:"Press and hold the image to save or share it.",close:"Close"},fr:{}};
 /* ======= end of edit zone ======= */
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem("ef_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ef_"+k,JSON.stringify(v))}catch(e){}}};
