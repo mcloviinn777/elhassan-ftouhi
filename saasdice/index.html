@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaaS Dice — roll the dice, discover a random SaaS tool</title>
+<meta name="description" content="Roll the dice and discover a random SaaS, AI or startup tool. Hand-picked tools from around the world, free to browse. Submit your own tool or get featured.">
+<meta property="og:title" content="SaaS Dice — discover a random SaaS tool">
+<meta property="og:description" content="One click, one random tool. Hand-picked SaaS, AI and startup tools from around the world.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='20' fill='%23ff5a1f'/><circle cx='32' cy='32' r='8' fill='white'/><circle cx='68' cy='68' r='8' fill='white'/><circle cx='50' cy='50' r='8' fill='white'/></svg>">
+<style>
+:root{--bg:#f6f3ee;--ink:#111;--mut:#6b6660;--line:#e3ddd3;--or:#ff5a1f;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.die{width:30px;height:30px;border-radius:8px;background:var(--or);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px}
+.die i{width:5px;height:5px;border-radius:50%;background:#fff;place-self:center}
+.die i:nth-child(1){grid-area:1/1}.die i:nth-child(2){grid-area:2/2}.die i:nth-child(3){grid-area:3/3}
+nav a{font-size:14px;font-weight:600;text-decoration:none;margin-left:16px;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.hero{text-align:center;padding:42px 0 28px}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.02;letter-spacing:-.04em;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{color:var(--mut);margin:14px auto 26px;max-width:520px;font-size:17px}
+.roll{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:18px 34px;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 var(--or);transition:transform .08s}
+.roll:active{transform:translateY(4px);box-shadow:0 2px 0 var(--or)}
+.roll .die{width:28px;height:28px}
+.count{margin-top:16px;font-size:13px;color:var(--mut)}
+#pick{max-width:620px;margin:30px auto 0;display:none}
+.big{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:26px;text-align:left;box-shadow:8px 8px 0 var(--ink);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.big .top{display:flex;gap:16px;align-items:center}
+.big img{width:64px;height:64px;border-radius:14px;background:#f1ede6;flex:none}
+.big h2{font-size:28px;letter-spacing:-.03em}
+.big p{margin:14px 0 20px;font-size:17px}
+.btn{display:inline-block;background:var(--or);color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:12px;border:0;cursor:pointer;font-size:15px}
+.btn.g{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f1ede6;color:var(--mut);margin-top:6px}
+.tag.ma{background:#ffe9e0;color:#c2410c}
+.tag.ft{background:var(--or);color:#fff}
+.feat{margin:46px 0 10px;background:var(--ink);color:#fff;border-radius:22px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.feat img{width:58px;height:58px;border-radius:14px;background:#fff}
+.feat .t{flex:1;min-width:220px}
+.feat small{color:var(--or);font-weight:800;letter-spacing:.08em;font-size:11px}
+.feat h3{font-size:22px}
+.feat p{color:#c9c4bd;font-size:15px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:34px 0 16px}
+.bar input{flex:1;min-width:200px;padding:13px 16px;border-radius:12px;border:2px solid var(--line);font-size:15px;background:#fff}
+.bar input:focus{outline:none;border-color:var(--ink)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cats button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .12s,border-color .12s}
+.c:hover{transform:translateY(-3px);border-color:var(--ink)}
+.c .h{display:flex;gap:10px;align-items:center}
+.c img{width:36px;height:36px;border-radius:9px;background:#f1ede6}
+.c b{font-size:16px}
+.c p{font-size:14px;color:var(--mut);flex:1}
+.empty{color:var(--mut);padding:30px 0;text-align:center;display:none}
+.box{margin:56px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box > div{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px}
+.box h3{font-size:22px;letter-spacing:-.02em}
+.box p{color:var(--mut);margin:8px 0 16px}
+.price{font-size:34px;font-weight:900;letter-spacing:-.03em}
+.price span{font-size:15px;color:var(--mut);font-weight:600}
+ul.l{padding-left:18px;margin:6px 0 18px;color:var(--mut);font-size:15px}
+form label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+form input,form textarea{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:15px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:720px){.box{grid-template-columns:1fr}nav a.hide{display:none}.btn.g{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="./"><span class="die"><i></i><i></i><i></i></span>SaaS Dice</a>
+  <nav><a href="#all" class="hide">Browse</a><a href="#submit">Submit</a><a href="#featured">Get featured</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Roll the dice.<br>Find your next <em>favorite tool.</em></h1>
+  <p>One click, one random SaaS. Hand-picked AI, design, dev and business tools from around the world.</p>
+  <button class="roll" id="roll" data-goatcounter-click="saasdice-roll"><span class="die"><i></i><i></i><i></i></span>Roll a random tool</button>
+  <div class="count" id="count"></div>
+  <div id="pick"></div>
+</section>
+
+<section class="feat" id="feat">
+  <img src="../brand/printready.webp" alt="">
+  <div class="t"><small>★ FEATURED</small><h3>Print Ready</h3><p>Adobe Illustrator extension that checks your file before it goes to print: bleed, CMYK, resolution, fonts. Free check.</p></div>
+  <a class="btn" href="https://mcloviinn777.github.io/printready/en/?ref=saasdice" target="_blank" rel="noopener" data-goatcounter-click="saasdice-out-print-ready">Try it free</a>
+</section>
+
+<div class="bar" id="all">
+  <input id="q" type="search" placeholder="Search tools… (e.g. video, invoices, AI)">
+</div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">No tool matches. Try another word — or <a href="#submit">submit yours</a>.</div>
+
+<section class="box">
+  <div id="submit">
+    <h3>Submit your tool</h3>
+    <p>Built something useful? Listing is free. We check every tool by hand.</p>
+    <form id="sub">
+      <label>Tool name</label><input name="n" required maxlength="60">
+      <label>Website</label><input name="u" type="url" required placeholder="https://">
+      <label>One line about it</label><textarea name="d" rows="2" required maxlength="160"></textarea>
+      <div style="margin-top:14px"><button class="btn" type="submit" data-goatcounter-click="saasdice-submit">Send on WhatsApp</button>
+      <a class="btn g" id="mail" href="#">or by email</a></div>
+    </form>
+  </div>
+  <div id="featured">
+    <h3>Get featured</h3>
+    <p>Put your tool in the top spot, above every list.</p>
+    <div class="price">$19 <span>/ week</span></div>
+    <ul class="l">
+      <li>Featured banner on the home page</li>
+      <li>Shown more often when people roll</li>
+      <li>“Featured” badge on your card</li>
+      <li>Click report at the end of the week</li>
+    </ul>
+    <a class="btn" target="_blank" rel="noopener" data-goatcounter-click="saasdice-featured" href="https://wa.me/212634364422?text=Hi%2C%20I%20want%20a%20featured%20spot%20on%20SaaS%20Dice%20for%20my%20tool%3A%20">Book a featured week</a>
+  </div>
+</section>
+
+<footer>
+  <span>SaaS Dice · made by <a href="https://mcloviinn777.github.io/elhassan-ftouhi/">HFT</a></span>
+  <span>Tools are listed for discovery. Names and logos belong to their owners.</span>
+</footer>
+</div>
+
+<script>
+const WA="212634364422", MAIL="hassanft777@gmail.com";
+// [name, domain/url, category, one line, morocco?]
+const T=[
+["Figma","figma.com","Design","Design apps and websites together, in the browser."],
+["Canva","canva.com","Design","Make posts, flyers and slides from ready templates."],
+["Framer","framer.com","Design","Design a website and publish it without code."],
+["Spline","spline.design","Design","Make 3D scenes for the web in your browser."],
+["Penpot","penpot.app","Design","Open-source design and prototyping tool."],
+["Photopea","photopea.com","Design","A free photo editor that opens PSD files online."],
+["Remove.bg","remove.bg","Design","Remove an image background in seconds."],
+["Coolors","coolors.co","Design","Generate colour palettes with one key."],
+["ChatGPT","chatgpt.com","AI","Chat assistant for writing, ideas and answers."],
+["Claude","claude.ai","AI","AI assistant for writing, code and analysis."],
+["Perplexity","perplexity.ai","AI","Ask a question, get an answer with sources."],
+["Midjourney","midjourney.com","AI","Turn a text prompt into images."],
+["ElevenLabs","elevenlabs.io","AI","Realistic AI voices and voice-overs."],
+["Runway","runwayml.com","AI","AI video generation and editing."],
+["Suno","suno.com","AI","Make songs from a text prompt."],
+["Gamma","gamma.app","AI","Turn a prompt into a ready slide deck."],
+["Notion","notion.so","Productivity","Notes, docs and wikis in one workspace."],
+["Obsidian","obsidian.md","Productivity","Private notes linked like your own wiki."],
+["Todoist","todoist.com","Productivity","Simple to-do lists that keep you on track."],
+["Raycast","raycast.com","Productivity","A fast launcher that does everything on Mac."],
+["Calendly","calendly.com","Productivity","Let people book a time with you, no back-and-forth."],
+["Cal.com","cal.com","Productivity","Open-source scheduling and booking pages."],
+["Loom","loom.com","Productivity","Record your screen and share it as a link."],
+["Excalidraw","excalidraw.com","Productivity","Hand-drawn style whiteboard, free."],
+["tldraw","tldraw.com","Productivity","A quick, friendly online whiteboard."],
+["GitHub","github.com","Developer","Host code, review it and ship together."],
+["Vercel","vercel.com","Developer","Deploy websites and front-end apps fast."],
+["Netlify","netlify.com","Developer","Host and deploy modern websites."],
+["Supabase","supabase.com","Developer","Database, auth and storage for your app."],
+["Replit","replit.com","Developer","Write, run and deploy code in the browser."],
+["Cloudflare","cloudflare.com","Developer","Make sites faster and safer worldwide."],
+["Postman","postman.com","Developer","Build and test APIs."],
+["Sentry","sentry.io","Developer","See the errors your app's users hit."],
+["Mailchimp","mailchimp.com","Marketing","Email newsletters and campaigns."],
+["Beehiiv","beehiiv.com","Marketing","Start and grow a newsletter."],
+["Buffer","buffer.com","Marketing","Schedule posts to all your social accounts."],
+["Ahrefs","ahrefs.com","Marketing","SEO research: keywords, backlinks, rankings."],
+["Semrush","semrush.com","Marketing","SEO and ads research for your website."],
+["Hotjar","hotjar.com","Marketing","See how visitors click and scroll your site."],
+["Plausible","plausible.io","Marketing","Simple, privacy-friendly website analytics."],
+["GoatCounter","goatcounter.com","Marketing","Light, open-source visitor stats."],
+["Stripe","stripe.com","Business","Accept online payments and subscriptions."],
+["Lemon Squeezy","lemonsqueezy.com","Business","Sell software and digital products online."],
+["Gumroad","gumroad.com","Business","Sell e-books, courses and files to your audience."],
+["Shopify","shopify.com","Business","Start an online store."],
+["Wise","wise.com","Business","Send money abroad with low fees."],
+["Typeform","typeform.com","Business","Forms and surveys people enjoy filling."],
+["Tally","tally.so","Business","Free form builder that feels like a doc."],
+["Airtable","airtable.com","Business","Spreadsheet-database for teams and apps."],
+["Zapier","zapier.com","Business","Connect your apps and automate tasks."],
+["Make","make.com","Business","Visual automations between your apps."],
+["CapCut","capcut.com","Video","Edit short videos and reels quickly."],
+["Descript","descript.com","Video","Edit video and podcasts by editing text."],
+["Riverside","riverside.fm","Video","Record studio-quality podcasts and video remotely."],
+// Made in Morocco
+["Print Ready","https://mcloviinn777.github.io/printready/en/","Design","Illustrator extension that checks files before print. Free check.",1,1],
+["Inyad","inyad.com","Business","Cash register, invoicing and payments for shops.",1],
+["Hsabati","hsabati.com","Business","Management and invoicing platform for small businesses.",1],
+["Sobrus","sobrus.com","Business","Cloud software for pharmacies and health businesses.",1],
+["Chari","chari.co","Business","Shop owners order stock from an app, delivered next day.",1],
+["Freterium","freterium.com","Business","Transport management platform for logistics teams.",1],
+["Userguest","userguest.com","Marketing","Helps hotels get more direct bookings from their site.",1],
+["Jobzyn","jobzyn.com","Business","AI-powered recruitment platform.",1],
+["DabaDoc","dabadoc.com","Health","Find a doctor and book an appointment online.",1],
+["Agenz","agenz.ma","Real estate","Free online property price estimates.",1],
+["Yakeey","yakeey.com","Real estate","Buy, sell and finance a home in one platform.",1]
+];
+const items=T.map(([n,u,c,d,ma,ft])=>{const url=u.startsWith("http")?u:"https://"+u;const dom=new URL(url).hostname;return{n,url,c,d,ma:!!ma,ft:!!ft,dom,slug:n.toLowerCase().replace(/[^a-z0-9]+/g,"-")}});
+const ico=t=>t.ft?"../brand/printready.webp":`https://www.google.com/s2/favicons?domain=${t.dom}&sz=128`;
+const out=t=>t.url+(t.url.includes("?")?"&":"?")+"ref=saasdice";
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+window.fb=(im,n)=>{const d=document.createElement("div");d.className=im.className+" fbk";d.style.cssText="width:"+im.width+"px;height:"+im.height+"px;border-radius:10px;background:#111;color:#fff;display:grid;place-items:center;font-weight:800;flex:none;font-size:"+Math.round(im.width*.45)+"px";d.textContent=n[0];im.replaceWith(d)};
+const track=p=>{try{window.goatcounter&&goatcounter.count({path:p,event:true})}catch(e){}};
+document.getElementById("count").textContent=items.length+" tools inside · new ones every week";
+
+const cats=["All","Made in Morocco",...[...new Set(items.map(t=>t.c))]];
+let cat="All";
+const cb=document.getElementById("cats");
+cb.innerHTML=cats.map(c=>`<button data-c="${c}"${c==="All"?' class="on"':""}>${c==="Made in Morocco"?"🇲🇦 ":""}${c}</button>`).join("");
+cb.onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;cb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
+const q=document.getElementById("q");q.oninput=draw;
+
+function tags(t){return `<span class="tag">${t.c}</span> ${t.ft?'<span class="tag ft">Featured</span> ':""}${t.ma?'<span class="tag ma">🇲🇦 Made in Morocco</span>':""}`}
+function draw(){
+  const s=q.value.trim().toLowerCase();
+  const list=items.filter(t=>(cat==="All"||(cat==="Made in Morocco"?t.ma:t.c===cat))&&(!s||(t.n+" "+t.d+" "+t.c).toLowerCase().includes(s)));
+  list.sort((a,b)=>b.ft-a.ft);
+  document.getElementById("grid").innerHTML=list.map(t=>`<a class="c" href="${esc(out(t))}" target="_blank" rel="noopener" data-s="${t.slug}"><div class="h"><img loading="lazy" width="36" height="36" src="${ico(t)}" alt="" onerror="fb(this,'${esc(t.n)}')"><div><b>${esc(t.n)}</b></div></div><p>${esc(t.d)}</p><div>${tags(t)}</div></a>`).join("");
+  document.getElementById("empty").style.display=list.length?"none":"block";
+}
+document.getElementById("grid").onclick=e=>{const a=e.target.closest("a.c");if(a)track("saasdice-out-"+a.dataset.s)};
+draw();
+
+let last=-1;
+document.getElementById("roll").onclick=()=>{
+  // featured tools come up 3x as often
+  const pool=items.flatMap((t,i)=>t.ft?[i,i,i]:[i]);
+  let i;do{i=pool[Math.floor(Math.random()*pool.length)]}while(i===last&&items.length>1);last=i;
+  const t=items[i],p=document.getElementById("pick");p.style.display="block";
+  p.innerHTML=`<div class="big"><div class="top"><img width="64" height="64" src="${ico(t)}" alt="" onerror="fb(this,'${esc(t.n)}')"><div><h2>${esc(t.n)}</h2>${tags(t)}</div></div><p>${esc(t.d)}</p><a class="btn" href="${esc(out(t))}" target="_blank" rel="noopener" id="go">Visit ${esc(t.n)} →</a><button class="btn g" onclick="document.getElementById('roll').click()">Roll again</button></div>`;
+  document.getElementById("go").onclick=()=>track("saasdice-out-"+t.slug);
+  track("saasdice-rolled-"+t.slug);
+};
+
+document.getElementById("sub").onsubmit=e=>{e.preventDefault();const f=e.target;
+  const msg=`New tool for SaaS Dice\nName: ${f.n.value}\nWebsite: ${f.u.value}\nAbout: ${f.d.value}`;
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank")};
+document.getElementById("mail").onclick=e=>{e.preventDefault();const f=document.getElementById("sub");
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent("SaaS Dice submission: "+f.n.value)}&body=${encodeURIComponent(`Name: ${f.n.value}\nWebsite: ${f.u.value}\nAbout: ${f.d.value}`)}`};
+</script>
+<script data-goatcounter="https://printreadyma.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
